@@ -1,0 +1,176 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TEMPLATE: 1-Page Resume (resume.cls) -- structural reference for Claude generation
+% Copy this structure exactly. Replace [GENERATE: ...] placeholders with JD-tailored content.
+% FIXED sections: contain actual data -- never modify during generation
+% GENERATE sections: Claude fills in per JD using the uploaded bundle
+%
+% SETUP INSTRUCTIONS:
+% 1. Fill [CONFIG: ...] markers with values from your $DATA/config.md
+% 2. Fill FIXED sections (Education, Certifications) with your actual content
+% 3. Leave [GENERATE: ...] markers -- Claude fills these per JD
+%
+% PAGE BUDGET (calibrated by compiling, not estimated):
+%   22 rendered bullet lines fit on one page, given:
+%     - a 3-line Summary
+%     - 3-5 skilldash lines
+%     - 3 position headers
+%     - combined Education & Certifications block
+%   That is 11 x 2L bullets, or 10 x 2L + 2 x 1L.
+%   Skills cost nothing up to 5 dash lines; past that each 2 dash lines costs 1 bullet.
+%   Dropping the Summary buys +4 bullet lines. Adding a 4th position costs ~2.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{resume}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\hypersetup{
+    colorlinks = true,
+    linkcolor = [rgb]{0.9,0.4,0.4},
+    anchorcolor = [rgb]{0.9,0.4,0.4},
+    citecolor = [rgb]{0.4,0.4,0.4},
+    filecolor = [rgb]{0.4,0.4,0.4},
+    urlcolor = [rgb]{0.0,0.0,0.99},
+}
+\usepackage[includefoot,left=0.5in,top=0.5in,right=0.5in,bottom=0.2in,textwidth=7.5in,textheight=10.8in]{geometry}
+
+% No page number on a 1-page resume -- "1/1" wastes a line and signals nothing.
+\pagestyle{empty}
+
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+
+%----------------------------------------------------------------------------------------
+%	HEADER — FIXED (fill from $DATA/config.md)
+%----------------------------------------------------------------------------------------
+
+% FIXED: Name -- from $DATA/config.md
+\name{[CONFIG: Full Name, Credentials]}
+
+% FIXED: Links -- delete the line if you have no site/portfolio
+\address{\href{[CONFIG: LinkedIn URL]}{LinkedIn} \\ \href{[CONFIG: website URL]}{[CONFIG: site display]}}
+% FIXED: Contact
+\address{[CONFIG: email] \\ [CONFIG: phone]}
+% GENERATE: Location; add relocation target only if the JD is in another city
+\address{[CONFIG: City, Province]}
+% GENERATE: Tagline -- rewrite per JD using bundle Section 2 building blocks
+% Use $\vert$ as separator between tagline phrases
+\address{{[GENERATE: Role Title $\vert$ Functional Specialty $\vert$ Delivery Signal]}}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	SUMMARY — GENERATE per JD
+%----------------------------------------------------------------------------------------
+% GENERATE: Rewrite per JD using bundle Section 2 building blocks
+% 3 body lines. Lead with years of experience + primary functional capability.
+% End with scale signals: programmes delivered, users/entities touched, sectors, certifications.
+% Max 1 paragraph -- no line breaks.
+% Budget note: this section costs 4 bullet lines. Keep it only if it says something
+% the bullets cannot. A summary that just restates the bullets is not worth the space.
+\begin{rSection}{Summary}
+[GENERATE: [Role title] with [N]+ years delivering \textbf{[primary capability]} and \textbf{[secondary capability]} across [sectors]. [1 sentence on the engagements most relevant to this JD]. [Scale: programmes, users/entities, team size, certifications].]
+\end{rSection}
+\vspace{-0.15cm}
+
+%----------------------------------------------------------------------------------------
+%	CORE SKILLS — GENERATE per JD (Format C)
+%----------------------------------------------------------------------------------------
+% GENERATE: 3 groups, 3-5 skilldash lines TOTAL (default 2-2-1)
+% Load skills_taxonomy.md to map JD keywords to skill entries
+% Group names are JD-customizable; order most JD-relevant first
+% Bold 4-6 terms that most directly match JD keywords
+% Each dash item = exactly 1 rendered line (~105-111 chars), no wrapping
+%
+% HARD BUDGET RULE: 5 skilldash lines are free. The 6th and beyond each cost
+% half a bullet. Do NOT exceed 5 without dropping bullets to pay for it.
+\begin{rSection}{Core Skills}
+% FORMAT C: Use \skillgroup{} and \skilldash{} commands from resume.cls
+% Each \skilldash = exactly 1 rendered line. Char limit: 119 - (0.5 x bold_chars)
+
+\begin{skillgroup}{[GENERATE: Most JD-Relevant Functional Domain]}
+\skilldash{[GENERATE: process areas, modules — max ~105-111 chars with bold penalty]}
+\skilldash{[GENERATE]}
+\end{skillgroup}
+
+\begin{skillgroup}{[GENERATE: Delivery \& Governance]}
+\skilldash{[GENERATE]}
+\skilldash{[GENERATE]}
+\end{skillgroup}
+
+\begin{skillgroup}{[GENERATE: Platforms \& Tools]}
+\skilldash{[GENERATE]}
+\end{skillgroup}
+
+\end{rSection}
+\vspace{-0.15cm}
+
+%----------------------------------------------------------------------------------------
+%	EXPERIENCE — GENERATE bullets per JD; position headers are FIXED
+%----------------------------------------------------------------------------------------
+% Add one rSubsection per position. Most recent first.
+% FLIPPED format: Bold line = JD-customized theme; italic = formal role + employer.
+%
+% BUDGET: 22 rendered bullet lines total across ALL positions.
+% Allocate by JD relevance, not by recency or tenure. A position that does not
+% speak to this JD earns 1-2 bullets or gets folded into an earlier-career line.
+% Each additional position header costs ~2 bullet lines -- 3 positions is the
+% sweet spot. Older roles beyond that belong in a single condensed line.
+\begin{rSection}{Professional Experience}
+
+% --- Position 1 (most recent) — typically 5-6 bullets ---
+% GENERATE: Select bullets from bundle; bold theme line customized to JD
+\begin{rSubsection}{[GENERATE: JD-Customized Theme]}{\textcolor{black!60}{[FIXED: Start -- End]}}{[FIXED: Title, Employer]}{}
+\item [GENERATE: Bullet 1 -- strongest JD-relevant accomplishment]
+\item [GENERATE: Bullet 2]
+\item [GENERATE: ...]
+\end{rSubsection}
+
+% --- Position 2 — typically 3-4 bullets ---
+\begin{rSubsection}{[GENERATE: JD-Customized Theme]}{\textcolor{black!60}{[FIXED: Start -- End]}}{[FIXED: Title, Employer]}{}
+\item [GENERATE: Bullet 1]
+\item [GENERATE: ...]
+\end{rSubsection}
+
+% --- Position 3 — typically 1-2 bullets ---
+\begin{rSubsection}{[GENERATE: JD-Customized Theme]}{\textcolor{black!60}{[FIXED: Start -- End]}}{[FIXED: Title, Employer]}{}
+\item [GENERATE: Bullet 1]
+\end{rSubsection}
+
+% --- Optional: condensed early-career line instead of a 4th position block ---
+% Cheaper than a full rSubsection. Uncomment if you have older roles worth signalling:
+% \begin{rSubsection}{Earlier Roles}{\textcolor{black!60}{[FIXED: Range]}}{[FIXED: Titles, Employers]}{}
+% \item [FIXED: One line covering the whole early-career span]
+% \end{rSubsection}
+
+\end{rSection}
+\vspace{-0.15cm}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION & CERTIFICATIONS — FIXED content, GENERATE ordering
+%----------------------------------------------------------------------------------------
+% Combined into one section: two separate headers cost a line that buys nothing.
+% Education: FIXED. Drop GPA unless it is strong and you are early-career.
+% Certifications: GENERATE the ORDER per JD relevance, never by date.
+%   NEVER list a lapsed cert without marking it lapsed.
+%   NEVER list an "in progress" cert as held.
+%   Delete the certifications line entirely if you hold none.
+
+\begin{rSection}{Education \& Certifications}
+{[FIXED: Degree Title]} \hfill {\textcolor{black!60}{[FIXED: Start -- End]}}\\
+{[FIXED: Institution]}, [FIXED: Location]\\{}
+% NOTE: the {} above is load-bearing. Without it LaTeX reads the following
+% [GENERATE: ...] as the optional length argument of \\ and fails to compile.
+[GENERATE: Cert 1 (Body, Year) $\vert$ Cert 2 (Body, Year) $\vert$ Cert 3 (Body, Year)]
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	WORK AUTHORIZATION — FIXED, include only where the JD's country expects it
+%----------------------------------------------------------------------------------------
+% Delete this block entirely if not needed. It costs 1 bullet line.
+% \vspace{-0.15cm}
+% \begin{rSection}{}
+% [CONFIG: work authorization line]
+% \end{rSection}
+
+\end{document}

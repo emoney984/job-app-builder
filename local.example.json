@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to local.json (git-ignored) and fill in. Use forward slashes. The commit guard reads this file at commit time and blocks any commit containing these values, so they never reach GitHub.",
+  "data_root": "C:/Users/<you>/OneDrive/<data folder>",
+  "_blocked_terms_comment": "Anything that identifies you, your clients, your contacts or your applications: full name, phone, email handle, profile handles, real client names, contact names, target company names, req IDs. Case-insensitive substring match.",
+  "blocked_terms": ["<your full name>", "<your phone>", "<a real client name>", "<a req ID>"]
+}

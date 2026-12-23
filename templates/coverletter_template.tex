@@ -1,0 +1,65 @@
+\documentclass[11pt,letterpaper,roman]{moderncv}
+\usepackage[english]{babel}
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+\usepackage[utf8]{inputenc}
+% [T1]{fontenc} + lmodern: moderncv loads microtype, and microtype font expansion can abort
+% the compile ("auto expansion is only possible with scalable fonts") when no scalable font
+% is active. That failure hit a cover letter on MiKTeX/Windows in Aug 2026 and these two
+% lines cleared it. It did NOT reproduce from this template on 2026-08-26 -- most likely MiKTeX
+% has since auto-installed the missing font package. Keep both lines regardless: T1 encoding is
+% correct practice for moderncv anyway, and they cost nothing.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{ragged2e}
+\usepackage[scale=0.79]{geometry}
+\renewcommand*{\makeletterclosing}{\par\vspace{2ex}\closingname\par}
+
+% NOTE: the {} after each \\ below is load-bearing while the placeholders are in
+% square brackets. Without it LaTeX reads [Department Name] as the optional length
+% argument of \\ and the file will not compile. Once you replace the placeholders
+% with real text, the {} are harmless and can stay.
+
+% ========== CUSTOMIZE THESE (from $DATA/config.md) ==========
+\name{[CONFIG: First Name]}{[CONFIG: Last Name]}
+\address{[CONFIG: City, Province]}
+\phone[mobile]{[CONFIG: phone]}
+\email{[CONFIG: email]}
+% ======================================================
+
+\begin{document}
+
+% GENERATE: address the named hiring manager if the JD or research surfaced one.
+% "Hiring Manager" beats "Hiring Committee" for industry and consulting roles.
+% Never invent a name -- if research did not find one, use the generic form.
+\recipient{To}{Hiring Manager\\{}[Team or Practice Name]\\{}[Company Name]\\{}[City, Province]}
+\date{\today}
+\opening{Dear Hiring Manager,}
+\makelettertitle
+
+\begin{justify}
+% Target: 250-300 words, 1 page. See reference/cl_reference.md.
+% Every client reference must sit at its recorded naming level in $DATA/config.md --
+% a cover letter is not a private document.
+
+% GENERATE: Paragraph 1 -- Hook. A specific, verified thing about this firm (practice
+% area, named client win, published case study, recent acquisition) + the position.
+
+% GENERATE: Paragraph 2 -- Current role. The engagement most relevant to this JD,
+% with a quantified outcome. Verb must sit within the recorded credit level.
+
+% GENERATE: Paragraph 3 -- Earlier roles. The through-line that makes the trajectory
+% make sense for this JD. Quantify. Do not restate resume bullets in prose.
+
+% GENERATE: Paragraph 4 -- Close. Why this firm specifically, and a call to action.
+\end{justify}
+
+\vspace{0.3cm}
+% ========== CUSTOMIZE THESE ==========
+{Sincerely,\\{}
+[CONFIG: Full Name, Credentials]\\{}
+[CONFIG: Current Title]\\{}
+[CONFIG: Current Employer]}
+% ======================================
+
+\end{document}

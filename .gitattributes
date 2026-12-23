@@ -1,0 +1,10 @@
+# Normalise text line endings so clones produce clean diffs
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Binary files - never diff or merge as text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.xlsx binary

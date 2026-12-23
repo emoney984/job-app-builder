@@ -1,0 +1,44 @@
+Ashgrove Group
+People Technology
+
+SENIOR BUSINESS ANALYST, HR TECHNOLOGY (WORKDAY)
+Req ID: AG-2026-117
+Location: Chicago, IL (hybrid, 3 days in office)
+Full-Time | Salary Range: $105,000 -- $130,000
+
+(FICTIONAL EXAMPLE: Ashgrove Group and this role are invented for the kit's worked example.)
+
+ABOUT THE ROLE
+Ashgrove Group is a multi-brand consumer goods company with 22,000 employees across North America and Europe. Our People Technology team owns Workday HCM, Absence and Time Tracking for the whole group. We are moving Benefits and Compensation onto Workday over the next 18 months and harmonising absence policies across 9 countries. You will be the lead business analyst on that roadmap: turning HR and payroll needs into requirements our Workday configuration team and integration partners can build, test and support.
+
+RESPONSIBILITIES
+- Lead requirements elicitation with HR, payroll and regional people teams; run workshops and own the requirements backlog in Jira
+- Perform fit-gap analysis against delivered Workday functionality and recommend configuration over customisation
+- Map current- and future-state HR processes (BPMN or equivalent) and maintain a RACI for each process change
+- Plan and run user acceptance testing: test strategy, scripts, defect triage with the configuration team and integration partners
+- Partner with the payroll integration lead on interface defects and cutover readiness
+- Report progress, risks and decisions to the People Technology steering group
+- Support change management: business readiness, training inputs and post-go-live hypercare
+
+REQUIRED QUALIFICATIONS
+- 5+ years as a business analyst on HR technology or ERP implementations
+- Hands-on Workday HCM project experience (Core HCM required; Absence, Benefits or Compensation a plus)
+- Proven requirements elicitation, fit-gap analysis and process mapping
+- UAT planning and execution, including defect triage
+- Experience working with offshore or partner delivery teams
+- Strong stakeholder management with HR and finance leaders
+- Jira and Confluence
+
+PREFERRED QUALIFICATIONS
+- Workday certification
+- CBAP or equivalent business analysis certification
+- Multi-country rollout experience
+- SQL or reporting skills for data validation
+- Agile delivery experience (Scrum or Kanban)
+
+WHAT WE OFFER
+- Hybrid working, 401(k) with 5% match, health, dental and vision from day one
+- Annual learning budget, including Workday certification support
+
+TO APPLY
+Submit your resume and a cover letter through our careers portal. Ashgrove Group is an equal opportunity employer.

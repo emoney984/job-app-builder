@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Commit-message guard for Job App Builder: no secrets and no values from local.json (data folder path,
+# blocked terms such as company names, req IDs or contact names) in commit messages.
+# Enabled with core.hooksPath (see pre-commit).
+set -u
+msg_file="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+cd "$(git rev-parse --show-toplevel)" || exit 1
+. .githooks/guard-lib.sh
+
+fail=0
+if [ -n "$local_err" ]; then
+  echo "BLOCKED: $local_err"
+  fail=1
+fi
+text=$(grep -v '^#' "$msg_file")
+reasons=$(printf '%s\n' "$text" | scan_text "The commit message")
+if [ -n "$reasons" ]; then
+  while IFS= read -r r; do echo "BLOCKED: $r"; done <<< "$reasons"
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo
+  echo "Commit stopped by .githooks/commit-msg. Reword the message and commit again."
+  exit 1
+fi
+exit 0

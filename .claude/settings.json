@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdflatex:*)",
+      "Bash(pdftotext:*)",
+      "Bash(pdfinfo:*)",
+      "Bash(python3 helpers/char_count.py:*)",
+      "Bash(python helpers/char_count.py:*)"
+    ]
+  }
+}

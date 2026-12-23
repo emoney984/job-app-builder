@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to .claude/settings.local.json (git-ignored) and set both paths to your OneDrive data folder. env.DATA gives shell commands $DATA; additionalDirectories lets Claude read and write the folder.",
+  "env": { "DATA": "C:/Users/<you>/OneDrive/<data folder>" },
+  "permissions": { "additionalDirectories": ["C:/Users/<you>/OneDrive/<data folder>"] }
+}

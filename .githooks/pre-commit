@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Pre-commit guard for Job App Builder. Enable once per clone: git config core.hooksPath .githooks
+# The repo holds rules and templates only. This blocks: per-machine config, secrets, personal-data paths
+# (config, status, JDs, knowledge base, built KB, applications), PDFs and Office files outside examples/,
+# files over 5 MB, home-folder paths with a username, and any value from local.json (data folder path, blocked
+# terms). Shared checks: guard-lib.sh.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+. .githooks/guard-lib.sh
+
+max_mb=5
+max_bytes=$((max_mb * 1024 * 1024))
+fail=0
+
+block() {
+  echo "BLOCKED: $1"
+  fail=1
+}
+
+[ -n "$local_err" ] && block "$local_err"
+
+while IFS= read -r -d '' f; do
+  case "$f" in
+    local.json|.claude/settings.local.json|*.code-workspace|CLAUDE.local.md)
+      block "$f is per-machine config (git-ignored). Run: git restore --staged \"$f\""
+      continue ;;
+    .env|*/.env|*.pem|*.key)
+      block "$f - key and secret files must never be committed."
+      continue ;;
+    config.md|STATUS.md|STATUS_archive.md|jds/*|JDs/*|applications/*|output/*|knowledge_base/*|kb/*|resume_builder/*)
+      block "$f is personal data. It belongs in your data folder (\$DATA), not the repo."
+      continue ;;
+  esac
+
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    examples/*) ;;
+    *.pdf|*.docx|*.doc|*.xlsx|*.xls|*.pptx)
+      block "$f - documents (PDF/Office) live in the data folder. Only fictional examples/ may hold them."
+      continue ;;
+  esac
+  case "$lower" in
+    *.mp4|*.mov|*.m4a|*.wav|*.mp3|*.eml|*.msg|*.zip|*.7z|*.rar)
+      block "$f - recordings, emails and archives never go in the repo."
+      continue ;;
+  esac
+
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$max_bytes" ]; then
+    block "$f is $((size / 1024 / 1024)) MB (limit ${max_mb} MB)."
+  fi
+
+  reasons=$(staged_text "$f" | scan_text "$f")
+  if [ -n "$reasons" ]; then
+    while IFS= read -r r; do block "$r"; done <<< "$reasons"
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [ "$fail" -ne 0 ]; then
+  echo
+  echo "Commit stopped by .githooks/pre-commit. Fix the files above and commit again. Never use --no-verify."
+  exit 1
+fi
+exit 0

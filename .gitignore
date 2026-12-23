@@ -1,0 +1,51 @@
+# Per-machine config (data folder path, blocked terms, Claude permissions) - never commit
+local.json
+.claude/settings.local.json
+CLAUDE.local.md
+*.code-workspace
+
+# Personal data belongs in the OneDrive data folder ($DATA), never here.
+# These lines are a second safety net; the commit guard (.githooks/) is the first.
+/config.md
+/STATUS*.md
+/jds/
+/JDs/
+/applications/
+/output/
+/knowledge_base/
+/kb/
+/resume_builder/
+
+# LaTeX build artifacts (e.g. from compiling the examples)
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.toc
+*.bak
+*.bak[0-9]
+.scan_res.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.env
+*.pem
+*.key
