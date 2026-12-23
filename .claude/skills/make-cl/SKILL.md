@@ -73,7 +73,7 @@ Progress: "Loading CL context — [company], [role type] bundle, [institution ty
 Read `templates/coverletter_template.tex`.
 
 **Detect institution type** from session file Cover Letter Plan:
-- Industry → 3 paragraphs, 250-300 words
+- Industry → 4 paragraphs, 250-300 words (hook, current role, earlier roles, close)
 - National Lab → 4 paragraphs, 350-450 words (inherited from upstream; not a role type in this fork)
 - Academic → 4 paragraphs, 350-450 words (postdoc) or 450-650 words (faculty) (inherited from upstream; not a role type in this fork)
 

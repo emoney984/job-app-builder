@@ -159,7 +159,7 @@ Update session file Edit N Status after each individual edit:
 |------|-------|---------|
 | Word count | Industry 250-300 (Lab/Academic 350-450, inherited from upstream) | Trim/expand |
 | Page fill | 1pg: well-filled. 2pg: page 2 >= half filled before signature | Adjust |
-| Paragraph count | Industry 3 (Lab/Academic 4, inherited from upstream) | Restructure |
+| Paragraph count | Industry 4 (Lab/Academic 4, inherited from upstream) | Restructure |
 | Anti-patterns | No generic opener, no defensive framing, no credential dump | Rewrite |
 | Package cohesion | CL claims traceable to resume bullets, no contradictions | Fix |
 

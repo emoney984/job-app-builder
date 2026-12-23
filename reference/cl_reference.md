@@ -24,13 +24,17 @@
 
 ---
 
-## INDUSTRY Cover Letter (250-300 words, 3 paragraphs)
+## INDUSTRY Cover Letter (250-300 words, 4 paragraphs)
 
-**P1 — HOOK:** Connect their product/technology to your achievement. State core identity + position. Open with a specific reference to their work, not a generic opener. Minimize jargon for HR readers.
+Matches the four GENERATE blocks in `templates/coverletter_template.tex`.
 
-**P2 — EVIDENCE:** 2-3 achievements translated to business value. Max 3-4 quantified claims. Mirror JD terms. Frame as deliverables.
+**P1 — HOOK:** A specific, verified thing about this employer (programme, platform decision, practice area, client win, published case study) + the position. Open with their work, not a generic opener. Minimize jargon for HR readers.
 
-**P3 — CLOSING:** Forward-looking value + active call to action. Address "why industry" positively if pivoting — frame what industry enables, not what academia lacks.
+**P2 — CURRENT ROLE:** The engagement most relevant to this JD, translated to business value. 2-3 quantified claims at most. Mirror JD terms. The verb must sit within the recorded credit level.
+
+**P3 — EARLIER ROLES:** The through-line that makes the trajectory fit this JD. Quantify, but do not restate resume bullets in prose. Keep it shorter than P2. If pivoting domains, frame what the new role enables, not what the old one lacked.
+
+**P4 — CLOSE:** Why this employer specifically, tied back to the P1 hook, + an active call to action. 2-3 sentences.
 
 ---
 
